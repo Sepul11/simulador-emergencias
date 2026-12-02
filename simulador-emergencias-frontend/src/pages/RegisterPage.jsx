@@ -16,23 +16,28 @@ export default function RegisterPage() {
     setError('')
     setSuccess('')
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError('Escribe un correo electrónico válido.')
+      return
+    }
+
     if (password !== confirm) {
       setError('Las contraseñas no coinciden.')
       return
     }
-    if (password.length < 6) {
-      setError('La contraseña debe tener al menos 6 caracteres.')
+    if (password.length < 8) {
+      setError('La contraseña debe tener al menos 8 caracteres.')
       return
     }
 
     setLoading(true)
     try {
-      const { error: signUpError } = await supabase.auth.signUp({ email, password })
+      const { error: signUpError } = await supabase.auth.signUp({ email: email.trim(), password })
       if (signUpError) throw signUpError
-      setSuccess('¡Usuario creado! Revisa tu correo para confirmar la cuenta, o ingresa directamente si la confirmación está desactivada.')
+      setSuccess('Solicitud de cuenta creada. El acceso requiere aprobación de un administrador. Si el proyecto solicita confirmar el correo, revisa tu bandeja de entrada.')
       setTimeout(() => navigate('/login'), 3000)
-    } catch (err) {
-      setError(err.message || 'Error al crear el usuario.')
+    } catch {
+      setError('No fue posible crear la solicitud de cuenta. Verifica tus datos e inténtalo de nuevo.')
     } finally {
       setLoading(false)
     }
@@ -47,11 +52,11 @@ export default function RegisterPage() {
       <div className="login-card">
         <div className="login-header">
           <div className="login-logo-wrap">
-            <span className="login-logo">👤</span>
+            <img className="login-official-logo" src="/images/logofca.png" alt="Logo de la Fundación Crece y Aprende en Valores" />
           </div>
-          <h1 className="login-title">Crear Facilitador</h1>
-          <p className="login-subtitle">Colegio Comfandi El Prado</p>
-          <p className="login-desc">Registra un nuevo facilitador autorizado</p>
+          <h1 className="login-title">Registro de usuarios</h1>
+          <p className="login-subtitle">Fundación Crece y Aprende en Valores · Cali, Colombia</p>
+          <p className="login-desc">Registro de usuarios docentes y personal educativo adulto. El acceso requiere autorización administrativa.</p>
         </div>
 
         <form className="login-form" onSubmit={handleSubmit} noValidate>
@@ -61,7 +66,7 @@ export default function RegisterPage() {
               id="reg-email"
               type="email"
               className="field-input"
-              placeholder="facilitador@comfandi.edu.co"
+              placeholder="nombre@correo.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -75,7 +80,7 @@ export default function RegisterPage() {
               id="reg-password"
               type="password"
               className="field-input"
-              placeholder="Mínimo 6 caracteres"
+              placeholder="Mínimo 8 caracteres"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -131,9 +136,9 @@ export default function RegisterPage() {
         </div>
 
         <footer className="login-footer">
-          <span>SOLUTIONS S.A.S.</span>
+          <span>Fundación Crece y Aprende en Valores</span>
           <span className="dot">·</span>
-          <span>Solo facilitadores autorizados</span>
+          <span>Uso exclusivo de personal adulto autorizado</span>
         </footer>
       </div>
     </div>
