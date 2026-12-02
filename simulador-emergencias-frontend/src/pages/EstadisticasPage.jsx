@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar'
-import { getHistorial, limpiarHistorial } from '../utils/historial'
+import ConfirmDialog from '../components/ConfirmDialog'
 import { simulaciones } from '../data/simulaciones'
+import { api } from '../services/Api'
 
 function porcentaje(valor, total) {
   if (!total) return 0
@@ -13,8 +14,14 @@ export default function EstadisticasPage() {
   const navigate = useNavigate()
   const [historial, setHistorial] = useState([])
   const [filtro, setFiltro] = useState('todos')
+  const [cargando, setCargando] = useState(true)
+  const [error, setError] = useState('')
+  const [confirmarLimpiar, setConfirmarLimpiar] = useState(false)
+  const [limpiando, setLimpiando] = useState(false)
+  const [aviso, setAviso] = useState('')
 
-  useEffect(() => { setHistorial(getHistorial()) }, [])
+  const cargar = () => { setCargando(true); setError(''); return api.sessions().then(setHistorial).catch((e) => setError(e.message)).finally(() => setCargando(false)) }
+  useEffect(() => { cargar() }, [])
 
   const filtrado = filtro === 'todos' ? historial : historial.filter((h) => h.tipo === filtro)
   const total = filtrado.length
@@ -27,7 +34,6 @@ export default function EstadisticasPage() {
 
   const pctExcelente = porcentaje(porResultado.excelente, total)
   const pctAceptable = porcentaje(porResultado.aceptable, total)
-  const pctCritico = porcentaje(porResultado.critico, total)
 
   // Decisión más fallida: contar opciones incorrectas por texto
   const fallidas = {}
@@ -46,18 +52,26 @@ export default function EstadisticasPage() {
     : Math.round(filtrado.reduce((acc, s) => acc + porcentaje(s.correctas ?? 0, s.totalDecisiones || 1), 0) / total)
 
   // Por tipo
-  const porTipo = simulaciones.map((s) => ({
-    ...s,
-    cuenta: historial.filter((h) => h.tipo === s.id).length,
-  }))
+  const tipos = new Map(simulaciones.map((s) => [s.id, s]))
+  historial.forEach((h) => { if (!tipos.has(h.tipo)) tipos.set(h.tipo, { id: h.tipo, nombre: h.nombre || h.tipo, icon: '⚡', color: '#6366f1' }) })
+  const porTipo = [...tipos.values()].map((s) => ({ ...s, cuenta: historial.filter((h) => h.tipo === s.id).length }))
 
   // Sesiones recientes (últimas 8)
   const recientes = filtrado.slice(0, 8)
 
-  const handleLimpiar = () => {
-    if (window.confirm('¿Eliminar todo el historial de simulacros? Esta acción no se puede deshacer.')) {
-      limpiarHistorial()
+  const handleLimpiar = async () => {
+    setLimpiando(true)
+    setError('')
+    setAviso('')
+    try {
+      await api.deleteSessions()
       setHistorial([])
+      setConfirmarLimpiar(false)
+      setAviso('El historial de simulaciones se eliminó correctamente.')
+    } catch (e) {
+      setError(e.message || 'No fue posible eliminar el historial. Inténtalo de nuevo.')
+    } finally {
+      setLimpiando(false)
     }
   }
 
@@ -71,6 +85,9 @@ export default function EstadisticasPage() {
     <div className="app-layout">
       <Navbar />
       <main className="stats-page">
+        {error && <div className="login-error" role="alert">{error}<button onClick={cargar}>Reintentar</button></div>}
+        {aviso && <div className="operation-notice success" role="status">{aviso}</div>}
+        {cargando && <div role="status">Cargando historial…</div>}
 
         {/* Encabezado */}
         <div className="stats-header">
@@ -81,12 +98,12 @@ export default function EstadisticasPage() {
           <div className="stats-acciones">
             <button className="btn-filtro" onClick={() => navigate('/simulaciones')}>+ Nueva sesión</button>
             {historial.length > 0 && (
-              <button className="btn-limpiar" onClick={handleLimpiar}>Limpiar historial</button>
+              <button className="btn-limpiar" onClick={() => setConfirmarLimpiar(true)}>Limpiar historial</button>
             )}
           </div>
         </div>
 
-        {total === 0 && historial.length === 0 ? (
+        {!cargando && total === 0 && historial.length === 0 ? (
           <div className="stats-empty">
             <span>📊</span>
             <h2>Todavía no hay datos</h2>
@@ -204,7 +221,7 @@ export default function EstadisticasPage() {
                       <div key={s.id} className="session-item">
                         <span className="session-icon">{sim?.icon ?? '⚡'}</span>
                         <div className="session-info">
-                          <p className="session-nombre">{sim?.nombre ?? s.tipo}</p>
+                          <p className="session-nombre">{sim?.nombre ?? s.nombre ?? s.tipo}</p>
                           <p className="session-fecha">{fecha.toLocaleDateString('es-CO', { day: '2-digit', month: 'short', year: 'numeric' })}</p>
                         </div>
                         <div className="session-pct">{pct}%</div>
@@ -218,6 +235,16 @@ export default function EstadisticasPage() {
           </>
         )}
       </main>
+      <ConfirmDialog
+        open={confirmarLimpiar}
+        title="Eliminar historial de simulaciones"
+        message="Se eliminarán las sesiones, decisiones y resultados guardados en tu historial. Esta acción no se puede deshacer. ¿Deseas continuar?"
+        confirmLabel="Eliminar historial"
+        destructive
+        busy={limpiando}
+        onCancel={() => setConfirmarLimpiar(false)}
+        onConfirm={handleLimpiar}
+      />
     </div>
   )
 }

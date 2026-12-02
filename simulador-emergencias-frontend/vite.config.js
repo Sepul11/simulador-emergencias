@@ -7,31 +7,31 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'apple-touch-icon.png'],
+      includeAssets: ['favicon.svg'],
       manifest: {
-        name: 'Simulador de Emergencias',
-        short_name: 'Simulacros',
-        description: 'Plataforma de simulacros de emergencias para facilitadores SST',
-        theme_color: '#0a0a0f',
-        background_color: '#0a0a0f',
+        name: 'Simulador Educativo de Emergencias — Fundación Crece y Aprende en Valores',
+        short_name: 'Simulador Educativo',
+        description: 'Herramienta de apoyo para docentes y personal educativo adulto de la Fundación Crece y Aprende en Valores, en Cali, Colombia.',
+        lang: 'es',
+        theme_color: '#572477',
+        background_color: '#f7f5f9',
         display: 'standalone',
-        orientation: 'landscape',
         start_url: '/dashboard',
         icons: [
-          { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+          { src: 'images/logofca.png', sizes: '775x768', type: 'image/png', purpose: 'any' },
         ],
       },
-      workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/.*supabase\.co\/.*/,
-            handler: 'NetworkFirst',
-            options: { cacheName: 'supabase-cache', expiration: { maxEntries: 50 } },
-          },
-        ],
-      },
+      workbox: { globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'] },
     }),
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router-dom'],
+          supabase: ['@supabase/supabase-js'],
+        },
+      },
+    },
+  },
 })
