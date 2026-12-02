@@ -4,83 +4,86 @@ import { categorias } from '../data/infoSeguridad'
 
 export default function InfoSeguridadPage() {
   const [categoriaActiva, setCategoriaActiva] = useState(categorias[0].id)
-  const categoria = categorias.find((c) => c.id === categoriaActiva)
+  const categoria = categorias.find((item) => item.id === categoriaActiva) ?? categorias[0]
 
   return (
     <div className="app-layout">
       <Navbar />
-      <main className="info-page">
-        {/* Page header */}
-        <div className="info-header">
-          <div>
-            <h1 className="info-title">Información de Seguridad</h1>
-            <p className="info-subtitle">
-              Consulta el material de seguridad antes de iniciar la simulación
-            </p>
+      <main className="info-page info-educativa-page">
+        <header className="plan-header">
+          <div className="plan-heading-copy">
+            <p className="plan-kicker">Preparación institucional · Cali, Colombia</p>
+            <h1 className="info-title">Preparación para emergencias</h1>
+            <p className="info-subtitle">Orientación para docentes y personal educativo adulto de la fundación.</p>
+            <p className="plan-source">Fuente: <strong>Plan de Emergencias de la Fundación Crece y Aprende en Valores</strong> · Versión 2.0 · El PDF adjunto indica septiembre de 2025 en su portada</p>
           </div>
-          <div className="provisional-badge">
-            <span>⚠️</span>
-            <span>PROVISIONAL — Pendiente aprobación SST</span>
+          <div className="plan-building" aria-label="Infraestructura institucional de dos pisos">
+            <span aria-hidden="true">🏫</span>
+            <span>Infraestructura de dos pisos</span>
           </div>
-        </div>
+        </header>
 
-        <div className="info-layout">
-          {/* Sidebar */}
-          <nav className="info-sidebar" aria-label="Categorías de seguridad">
-            {categorias.map((cat) => (
+        <aside className="plan-disclaimer" aria-label="Alcance de esta herramienta">
+          <span className="plan-disclaimer-icon" aria-hidden="true">ℹ️</span>
+          <p><strong>Herramienta educativa complementaria.</strong> Este simulador no reemplaza el plan oficial ni las instrucciones de los organismos de emergencia. Los datos marcados como pendientes requieren validación institucional.</p>
+        </aside>
+
+        <div className="plan-layout">
+          <nav className="plan-nav" aria-label="Secciones del plan de emergencias">
+            {categorias.map((item) => (
               <button
-                key={cat.id}
-                id={`cat-${cat.id}`}
-                className={`sidebar-btn ${categoriaActiva === cat.id ? 'active' : ''}`}
-                onClick={() => setCategoriaActiva(cat.id)}
-                aria-current={categoriaActiva === cat.id ? 'page' : undefined}
+                key={item.id}
+                id={`cat-${item.id}`}
+                type="button"
+                className={`plan-nav-item ${categoriaActiva === item.id ? 'active' : ''}`}
+                onClick={() => setCategoriaActiva(item.id)}
+                aria-current={categoriaActiva === item.id ? 'page' : undefined}
+                aria-pressed={categoriaActiva === item.id}
               >
-                <span className="sidebar-icon">{cat.icon}</span>
-                <span className="sidebar-label">{cat.nombre}</span>
-                {categoriaActiva === cat.id && (
-                  <span className="sidebar-arrow">›</span>
-                )}
+                <span className="plan-nav-icon" aria-hidden="true">{item.icon}</span>
+                <span>{item.nombre}</span>
+                {item.pendiente && <span className="plan-nav-pending" aria-label="Requiere validación">!</span>}
               </button>
             ))}
           </nav>
 
-          {/* Content panel */}
-          <div className="info-content" key={categoriaActiva}>
-            <div className="content-heading">
-              <span className="content-heading-icon">{categoria.icon}</span>
-              <div>
-                <h2 className="content-title">{categoria.nombre}</h2>
-                <p className="content-provisional">
-                  📋 Contenido provisional — sujeto a revisión por el área SST de la empresa
-                </p>
+          <section className={`plan-section ${categoria.pendiente ? 'is-pending' : ''}`} key={categoria.id} aria-labelledby="plan-section-title">
+            <div className="plan-section-heading">
+              <span className="plan-section-icon" aria-hidden="true">{categoria.icon}</span>
+              <div className="plan-section-heading-copy">
+                <div className="plan-section-title-row">
+                  <h2 id="plan-section-title">{categoria.nombre}</h2>
+                  {categoria.pendiente && <span className="plan-status">Pendiente de validación</span>}
+                </div>
+                <p>{categoria.resumen}</p>
               </div>
             </div>
 
-            <div className="secciones">
-              {categoria.secciones.map((seccion, i) => (
-                <article key={i} className="seccion-card">
-                  <h3 className="seccion-titulo">{seccion.titulo}</h3>
-                  <p className="seccion-texto">{seccion.texto}</p>
-                  {seccion.puntos && (
-                    <ul className="seccion-lista">
-                      {seccion.puntos.map((punto, j) => (
-                        <li key={j} className="seccion-item">
-                          <span className="item-dot" />
-                          <span>{punto}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+            {categoria.nota && <p className="plan-note"><span aria-hidden="true">🔎</span>{categoria.nota}</p>}
+
+            <div className="plan-card-grid">
+              {categoria.secciones.map((seccion) => (
+                <article className={`plan-card ${seccion.telefono ? 'plan-contact-card' : ''}`} key={seccion.titulo}>
+                  <div className="plan-card-icon" aria-hidden="true">{seccion.icon}</div>
+                  <div className="plan-card-body">
+                    <h3>{seccion.titulo}</h3>
+                    {seccion.texto && <p>{seccion.texto}</p>}
+                    {seccion.telefono && (
+                      <a className="plan-phone" href={`tel:${seccion.telefono}`} aria-label={`Llamar a ${seccion.titulo}, ${seccion.telefono}`}>
+                        {seccion.telefono}<span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                    {categoria.pendiente && <span className="plan-pending-label">Por confirmar con la fundación</span>}
+                  </div>
                 </article>
               ))}
             </div>
 
-            <div className="content-footer">
-              <span>🏢 SOLUTIONS S.A.S.</span>
-              <span className="dot">·</span>
-              <span>Material sujeto a aprobación del área SST</span>
-            </div>
-          </div>
+            <footer className="plan-section-footer">
+              <span>Fundación Crece y Aprende en Valores · Cali, Colombia</span>
+              <span>Referencia institucional: Plan de Emergencias v2.0 · fecha indicada en la portada del PDF adjunto: septiembre de 2025</span>
+            </footer>
+          </section>
         </div>
       </main>
     </div>

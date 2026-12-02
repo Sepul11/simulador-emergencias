@@ -2,9 +2,9 @@ import { useState, useEffect, useCallback } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import {
-  getEscenarioCustom, guardarEscenarioCustom,
-  nuevoEscenario, nuevaEscena, nuevaOpcion,
+  nuevoEscenario, nuevaEscena, nuevaOpcion, validarEscenario,
 } from '../utils/escenariosCustom'
+import { api } from '../services/Api'
 
 const ICONOS = ['⚡','💧','🌪️','☢️','🧯','🚨','🏗️','⛽','🔋','🌡️','💥','🛑']
 const COLORES = [
@@ -23,15 +23,29 @@ export default function EditorEscenarioPage() {
   const navigate = useNavigate()
   const esNuevo = id === 'nuevo'
 
-  const [escenario, setEscenario] = useState(() => {
-    if (esNuevo) return nuevoEscenario()
-    return getEscenarioCustom(id) ?? nuevoEscenario()
-  })
+  const [escenario, setEscenario] = useState(() => nuevoEscenario())
   const [escenaSelId, setEscenaSelId] = useState(null)
   const [guardado, setGuardado] = useState(false)
+  const [guardando, setGuardando] = useState(false)
+  const [cargando, setCargando] = useState(!esNuevo)
+  const [error, setError] = useState('')
+  const [erroresValidacion, setErroresValidacion] = useState([])
+  const [creadoEnServidor, setCreadoEnServidor] = useState(false)
   const [paso, setPaso] = useState(1) // 1=info, 2=escenas
 
   const escenaSeleccionada = escenario.escenas.find((e) => e.id === escenaSelId) ?? null
+
+  useEffect(() => {
+    let active = true
+    if (esNuevo) { setEscenario(nuevoEscenario()); setCreadoEnServidor(false); setCargando(false); return undefined }
+    setCargando(true); setError('')
+    api.scenarios(true).then((rows) => {
+      const found = rows.find((item) => item.id === id)
+      if (!found) throw new Error('No se encontró el escenario o no tienes permiso para editarlo.')
+      if (active) { setEscenario(found); setCreadoEnServidor(true); setEscenaSelId(found.escenas[0]?.id ?? null) }
+    }).catch((e) => { if (active) setError(e.message) }).finally(() => { if (active) setCargando(false) })
+    return () => { active = false }
+  }, [id, esNuevo])
 
   // ── Escenario fields ──
   const setField = (k, v) => setEscenario((prev) => ({ ...prev, [k]: v }))
@@ -99,21 +113,33 @@ export default function EditorEscenarioPage() {
   }
 
   // ── Guardar ──
-  const guardar = (estadoTarget) => {
+  const guardar = async (estadoTarget) => {
     const final = { ...escenario, estado: estadoTarget }
-    guardarEscenarioCustom(final)
-    setEscenario(final)
-    setGuardado(true)
-    setTimeout(() => setGuardado(false), 2000)
+    const issues = validarEscenario(final)
+    setErroresValidacion(issues)
+    setError('')
+    if (issues.length) return false
+    setGuardando(true)
+    try {
+      await api.saveScenario(final, !creadoEnServidor)
+      setEscenario(final); setCreadoEnServidor(true); setGuardado(true)
+      setTimeout(() => setGuardado(false), 2000)
+      return true
+    } catch (e) { setError(e.details?.join(' ') || e.message); return false }
+    finally { setGuardando(false) }
   }
 
-  const puedePublicar = escenario.nombre.trim() && escenario.escenas.length >= 1 && escenario.primeraEscenaId
+  const erroresPublicacion = validarEscenario({ ...escenario, estado: 'publicado' })
+  const puedePublicar = erroresPublicacion.length === 0 && !guardando
 
   // ── Renders ──
   return (
     <div className="app-layout">
       <Navbar />
       <main className="editor-page">
+
+        {cargando && <div className="editor-info" role="status">Cargando escenario…</div>}
+        {(error || erroresValidacion.length > 0) && <div className="login-error" role="alert">{error || erroresValidacion.join(' ')}</div>}
 
         {/* Top bar */}
         <div className="editor-topbar">
@@ -123,13 +149,14 @@ export default function EditorEscenarioPage() {
           </h1>
           <div className="editor-topbar-acciones">
             {guardado && <span className="guardado-msg">✓ Guardado</span>}
-            <button className="btn-guardar-borrador" onClick={() => guardar('borrador')}>
-              Guardar borrador
+            {!puedePublicar && !cargando && <span className="guardado-msg" role="status">{erroresPublicacion[0] || 'Revisa el escenario antes de publicar.'}</span>}
+            <button className="btn-guardar-borrador" disabled={guardando || cargando} onClick={() => guardar('borrador')}>
+              {guardando ? 'Guardando…' : 'Guardar borrador'}
             </button>
             <button
               className="btn-publicar-escenario"
-              disabled={!puedePublicar}
-              onClick={() => { guardar('publicado'); navigate('/editor') }}
+              disabled={!puedePublicar || cargando}
+              onClick={async () => { if (await guardar('publicado')) navigate('/editor') }}
             >
               ↑ Publicar
             </button>

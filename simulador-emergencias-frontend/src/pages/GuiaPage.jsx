@@ -21,7 +21,7 @@ const pasos = [
     instrucciones: [
       'En el panel principal, haz clic en la tarjeta "Simulaciones".',
       'Verás dos opciones: Sismo 🌊 e Incendio 🔥.',
-      'Haz clic en "Iniciar" en la simulación que vas a usar.',
+      'Como integrante del personal educativo, selecciona la actividad que vas a presentar.',
       'La primera escena aparecerá de inmediato.',
     ],
     nota: 'Puedes realizar las dos simulaciones en la misma sesión. Cada una comienza de cero.',
@@ -31,7 +31,7 @@ const pasos = [
     icon: '📋',
     titulo: 'Presentar las escenas al grupo',
     instrucciones: [
-      'Lee la situación en voz alta para todo el grupo.',
+      'Presenta la situación al grupo con un lenguaje adecuado a la edad de quienes participan.',
       'Lee también las opciones de respuesta disponibles.',
       'Permite que el grupo debata y llegue a un acuerdo.',
       'Haz clic en la opción acordada para seleccionarla (se resalta en rojo).',
@@ -50,13 +50,13 @@ const pasos = [
       'Usa estas explicaciones para guiar la discusión con el grupo.',
       'Cuando termines, puedes iniciar una nueva simulación o volver al panel.',
     ],
-    nota: 'El contenido de retroalimentación es provisional y está sujeto a revisión por el área SST.',
+    nota: 'El material de referencia es general y no reemplaza ni define el plan oficial de emergencias de la fundación.',
   },
 ]
 
 const consejos = [
   { icon: '📽️', texto: 'Activa el modo "Proyector" (botón en la barra superior de cada escena) para agrandar el texto y que todos lo lean desde lejos.' },
-  { icon: '👥', texto: 'Orienta la pantalla hacia el grupo. Tú maneja la aplicación, ellos observan y debaten.' },
+  { icon: '👥', texto: 'Como persona adulta del personal educativo, maneja la aplicación y acompaña la conversación del grupo.' },
   { icon: '⏳', texto: 'No apresures las decisiones. El debate es parte del aprendizaje.' },
   { icon: '🔄', texto: 'Si el grupo quiere cambiar una respuesta antes de confirmar, haz clic en otra opción.' },
   { icon: '📶', texto: 'Verifica la conexión a internet antes de comenzar. La aplicación necesita acceso a Supabase.' },
@@ -74,7 +74,7 @@ export default function GuiaPage() {
           <div className="guia-hero-text">
             <h1 className="guia-titulo">Guía de uso</h1>
             <p className="guia-subtitulo">
-              Todo lo que necesitas saber para facilitar un simulacro con tu grupo
+              Orientación para docentes y personal educativo adulto de la Fundación Crece y Aprende en Valores.
             </p>
           </div>
           <button className="btn-iniciar guia-cta" onClick={() => navigate('/simulaciones')}>
@@ -135,28 +135,28 @@ export default function GuiaPage() {
               <span>📋</span>
               <div>
                 <p className="ref-titulo">¿La simulación se interrumpió?</p>
-                <p className="ref-desc">Si cierras el navegador, el recorrido se pierde. Deberás iniciarla nuevamente desde el principio.</p>
+                <p className="ref-desc">El avance en curso se conserva temporalmente en esta pestaña y se asocia a tu sesión. Los resultados finalizados se consultan en Estadísticas.</p>
               </div>
             </div>
             <div className="ref-card">
               <span>🛡️</span>
               <div>
-                <p className="ref-titulo">¿Dónde ver la información SST?</p>
-                <p className="ref-desc">En el panel principal, entra a "Información de Seguridad" para consultar rutas, extintores y alarmas.</p>
+                <p className="ref-titulo">¿Dónde consultar el plan institucional?</p>
+                <p className="ref-desc">El material de preparación de esta aplicación no contiene rutas, alarmas ni procedimientos oficiales. Consulta el plan vigente de la fundación.</p>
               </div>
             </div>
             <div className="ref-card">
               <span>⚠️</span>
               <div>
                 <p className="ref-titulo">Contenido provisional</p>
-                <p className="ref-desc">Los escenarios y retroalimentación están marcados como provisionales. El contenido definitivo requiere aprobación del área SST.</p>
+                <p className="ref-desc">El material de apoyo y la retroalimentación requieren revisión institucional. Esta herramienta no sustituye los procedimientos oficiales.</p>
               </div>
             </div>
           </div>
         </section>
 
         <div className="guia-footer-cta">
-          <p>¿Todo claro? Comienza ahora con tu grupo.</p>
+          <p>¿Todo claro? Prepara la actividad que vas a facilitar.</p>
           <button className="btn-iniciar" onClick={() => navigate('/simulaciones')}>
             Ir a simulaciones →
           </button>

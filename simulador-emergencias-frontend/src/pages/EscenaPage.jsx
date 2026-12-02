@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import { simulaciones } from '../data/simulaciones'
-import { getEscenariosCustom, transformarParaSimulador } from '../utils/escenariosCustom'
 import { useSimulacion } from '../context/SimulacionContext'
 
 export default function EscenaPage() {
@@ -21,12 +20,7 @@ export default function EscenaPage() {
   }, [escenaId])
 
   const escena = getEscena(escenaId)
-  // Look up sim in hardcoded list first, then custom scenarios
-  const sim = simulaciones.find((s) => s.id === tipo)
-    ?? (() => {
-      const esc = getEscenariosCustom().find((e) => e.id === tipo)
-      return esc ? transformarParaSimulador(esc).sim : null
-    })()
+  const sim = simulaciones.find((s) => s.id === tipo) ?? (sesion?.tipo === tipo ? sesion.simulacion : null)
 
   if (!escena || !sim) {
     return (

@@ -1,7 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar'
-import { simulaciones, escenas } from '../data/simulaciones'
+import { simulaciones } from '../data/simulaciones'
 import { useSimulacion } from '../context/SimulacionContext'
 
 const resultadoConfig = {
@@ -32,7 +32,21 @@ export default function ResultadoPage() {
   const { tipo } = useParams()
   const navigate = useNavigate()
   const { sesion, reiniciar, persistirSesion, getEscena } = useSimulacion()
-  const sim = simulaciones.find((s) => s.id === tipo)
+  const [guardando, setGuardando] = useState(true)
+  const [errorPersistencia, setErrorPersistencia] = useState('')
+  const sim = simulaciones.find((s) => s.id === tipo) ?? (sesion?.tipo === tipo ? sesion.simulacion : null)
+  useEffect(() => {
+    let active = true
+    const decisions = (sesion?.decisiones ?? []).map((d, i) => {
+      const scene = getEscena(d.escenaId)
+      const option = scene?.opciones?.find((o) => o.id === d.opcionId)
+      return { numero: i + 1, situacionTitulo: scene?.titulo ?? `Situación ${i + 1}`, opcionTexto: d.opcionTexto, escenaId: d.escenaId, opcionId: d.opcionId, esCorrecta: option?.esCorrecta ?? true, feedback: option?.feedback ?? '' }
+    })
+    if (!sesion || !decisions.length) { setGuardando(false); return undefined }
+    persistirSesion(decisions).then(() => { if (active) setErrorPersistencia('') }).catch((error) => { if (active) setErrorPersistencia(error.message) }).finally(() => { if (active) setGuardando(false) })
+    return () => { active = false }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   if (!sesion || !sim) {
     return (
@@ -58,6 +72,7 @@ export default function ResultadoPage() {
       numero: i + 1,
       situacionTitulo: escenaData?.titulo ?? `Situación ${i + 1}`,
       opcionTexto: d.opcionTexto,
+      recomendacion: escenaData?.opciones?.filter((item) => item.esCorrecta).map((item) => item.texto).join(' · ') ?? '',
       escenaId: d.escenaId,
       opcionId: d.opcionId,
       esCorrecta: opcion?.esCorrecta ?? true,
@@ -65,11 +80,6 @@ export default function ResultadoPage() {
     }
   })
 
-  // Guardar en historial una sola vez al montar
-  useEffect(() => {
-    if (sesion && decisionesDetalladas.length > 0) persistirSesion(decisionesDetalladas)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
 
   const totalCorrectas = decisionesDetalladas.filter((d) => d.esCorrecta).length
   const totalDecisiones = decisionesDetalladas.length
@@ -83,6 +93,8 @@ export default function ResultadoPage() {
     <div className="app-layout">
       <Navbar />
       <main className="resultado-page">
+        {guardando && <div role="status">Guardando el resultado…</div>}
+        {errorPersistencia && <div className="login-error" role="alert">No se pudo guardar el resultado: {errorPersistencia} <button onClick={() => { setGuardando(true); const decisions = (sesion?.decisiones ?? []).map((d, i) => { const scene = getEscena(d.escenaId); const option = scene?.opciones?.find((o) => o.id === d.opcionId); return { numero: i + 1, situacionTitulo: scene?.titulo ?? `Situación ${i + 1}`, opcionTexto: d.opcionTexto, escenaId: d.escenaId, opcionId: d.opcionId, esCorrecta: option?.esCorrecta ?? true, feedback: option?.feedback ?? '' } }); persistirSesion(decisions).then(() => setErrorPersistencia('')).catch((e) => setErrorPersistencia(e.message)).finally(() => setGuardando(false)) }}>Reintentar</button></div>}
 
         {/* Encabezado */}
         <div className="resultado-header">
@@ -136,6 +148,8 @@ export default function ResultadoPage() {
                   <div className="decision-elegida">
                     <p className="elegida-label">Lo que el grupo decidió:</p>
                     <p className="elegida-texto">"{d.opcionTexto}"</p>
+                    <p className="elegida-label">Recorrido recomendado en esta situación:</p>
+                    <p className="elegida-texto">{d.recomendacion || 'Este escenario no tiene una recomendación configurada para esta decisión.'}</p>
                   </div>
 
                   {d.feedback && (
@@ -150,13 +164,13 @@ export default function ResultadoPage() {
           </div>
         )}
 
-        {/* Aviso SST */}
+        {/* Aviso sobre el alcance del material */}
         <div className="sst-aviso">
           <span>📋</span>
           <p>
-            <strong>Contenido provisional:</strong> Las explicaciones presentadas se basan en
-            protocolos generales de Seguridad y Salud en el Trabajo (SST). El contenido definitivo
-            está sujeto a revisión y aprobación por el área SST de la empresa.
+            <strong>Material general:</strong> Las explicaciones de esta actividad no reemplazan
+            el plan oficial de emergencias de la fundación. Consulta y valida el contenido con la
+            persona responsable antes de utilizarlo en actividades institucionales.
           </p>
         </div>
 

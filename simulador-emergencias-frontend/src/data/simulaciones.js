@@ -6,9 +6,9 @@ export const simulaciones = [
     color: '#f4a261',
     colorBg: 'rgba(244,162,97,0.1)',
     colorBorder: 'rgba(244,162,97,0.25)',
-    desc: 'Entrena la respuesta ante un terremoto: qué hacer durante el movimiento, cómo protegerse y cómo evacuar al finalizar.',
+    desc: 'Practica cómo proteger al grupo durante el movimiento y evaluar una evacuación segura cuando las condiciones lo permitan.',
     duracion: '~15 min',
-    totalEscenas: 4,
+    totalEscenas: 5,
     primeraEscena: 'sismo-01',
   },
   {
@@ -18,362 +18,205 @@ export const simulaciones = [
     color: '#e63946',
     colorBg: 'rgba(230,57,70,0.1)',
     colorBorder: 'rgba(230,57,70,0.25)',
-    desc: 'Practica el protocolo de evacuación ante un incendio: activación de alarma, liderazgo del grupo y uso de rutas de salida.',
+    desc: 'Ensaya la alerta, evacuación infantil por una ruta libre de humo, conteo y coordinación con la Jefe de Emergencias.',
     duracion: '~15 min',
-    totalEscenas: 4,
+    totalEscenas: 5,
     primeraEscena: 'incendio-01',
   },
 ]
 
 export const escenas = {
-
-  // ════════════════ SISMO ════════════════
+  // PON 01 · Sismo / terremoto
   'sismo-01': {
     id: 'sismo-01', tipo: 'sismo', paso: 1,
-    titulo: '¡Alerta Sísmica!',
-    situacion: 'El grupo está en la sala de capacitación cuando de repente el edificio comienza a temblar con fuerza. Los objetos caen de los estantes, las luces parpadean y la alarma sísmica se activa.',
-    pregunta: '¿Cuál es la primera acción del grupo?',
+    titulo: 'El movimiento comienza',
+    situacion: 'Durante una jornada habitual, eres la docente responsable de un grupo en el segundo piso. El movimiento aumenta y algunos objetos se desplazan. Hay niños cerca de las ventanas y de un mueble alto.',
+    pregunta: '¿Cómo proteges al grupo mientras el movimiento sigue activo?',
     opciones: [
-      {
-        id: 'a',
-        texto: 'Ponerse bajo el escritorio en posición de protección (cabeza cubierta, alejado de ventanas)',
-        siguiente: 'sismo-02a',
-        esCorrecta: true,
-        feedback: 'Protegerse bajo una superficie sólida y cubrir la cabeza es la técnica recomendada mundialmente. Se conoce como "Agáchate, Cúbrete y Sujétate" y reduce significativamente el riesgo de lesiones por caída de objetos.',
-      },
-      {
-        id: 'b',
-        texto: 'Correr inmediatamente hacia la puerta o salida del edificio',
-        siguiente: 'sismo-02b',
-        esCorrecta: false,
-        feedback: 'Moverse durante el sismo aumenta el riesgo de caídas y golpes con objetos en movimiento. Los marcos de las puertas no ofrecen protección especial en construcciones modernas.',
-      },
-      {
-        id: 'c',
-        texto: 'Asomarse por la ventana para evaluar qué está pasando afuera',
-        siguiente: 'sismo-02b',
-        esCorrecta: false,
-        feedback: 'Las ventanas son zonas de alto riesgo durante un sismo por la posibilidad de rotura del vidrio y caída de objetos desde el exterior. Siempre alejarse de ellas.',
-      },
+      { id: 'a', texto: 'Tomas el control del grupo y aplicas autoprotección junto a un elemento firme, lejos de vidrio u objetos que puedan caer; no expones a los niños para alcanzar una salida.', siguiente: 'sismo-02', esCorrecta: true, feedback: 'El PON 01 prioriza proteger la vida y mantener el control del grupo durante el movimiento. Si desplazarse expone a caída de objetos o a perder el equilibrio, se aplica autoprotección y se revalora la salida.' },
+      { id: 'b', texto: 'Desde una posición segura confirmas que la ruta y la escalera son transitables y que salir no expone al grupo; guías la evacuación de inmediato y avisas a la Jefe de Emergencias.', siguiente: 'sismo-escaleras', esCorrecta: true, feedback: 'El PON 01 permite iniciar la evacuación durante el movimiento cuando la ruta y las escaleras son transitables y salir no expone a caídas, colapso o impacto de objetos. La decisión depende de esa valoración; no es una regla automática.' },
+      { id: 'c', texto: 'Sales primero para revisar el pasillo y dejas que el grupo te siga como pueda.', siguiente: 'sismo-movimiento', esCorrecta: false, feedback: 'Separarte del grupo rompe la supervisión y aumenta el riesgo de caídas y lesiones. La docente conserva el control del grupo y no lo expone a una ruta que aún no ha sido evaluada.' },
     ],
   },
-
-  'sismo-02a': {
-    id: 'sismo-02a', tipo: 'sismo', paso: 2,
-    titulo: 'Bajo cubierta — el sismo continúa',
-    situacion: 'El grupo se protegió bajo los escritorios. El temblor dura 40 segundos más. Se escuchan crujidos pero la estructura resiste. El movimiento empieza a ceder lentamente.',
-    pregunta: '¿Qué hace el grupo mientras espera que cese el sismo?',
+  'sismo-02': {
+    id: 'sismo-02', tipo: 'sismo', paso: 2,
+    titulo: 'La intensidad disminuye',
+    situacion: 'El movimiento cesa. Desde el salón no se aprecian daños, pero hay objetos en el corredor. La escalera está a la vista y la Jefe de Emergencias coordina la respuesta.',
+    pregunta: '¿Qué valoras antes de iniciar el desplazamiento desde el segundo piso?',
     opciones: [
-      {
-        id: 'a',
-        texto: 'Mantener la posición y esperar que el movimiento cese completamente antes de moverse',
-        siguiente: 'sismo-03a',
-        esCorrecta: true,
-        feedback: 'Correcto. Mantener la posición de protección hasta que el sismo cese por completo evita lesiones innecesarias. Los movimientos secundarios (réplicas) son frecuentes y pueden sorprender a quienes se mueven prematuramente.',
-      },
-      {
-        id: 'b',
-        texto: 'Intentar salir corriendo hacia el pasillo aprovechando un momento de menor temblor',
-        siguiente: 'sismo-03b',
-        esCorrecta: false,
-        feedback: 'Desplazarse durante un sismo activo es una de las principales causas de lesiones. Esperar en posición cubierta, aunque el temblor sea intermitente, siempre es más seguro que moverse.',
-      },
+      { id: 'a', texto: 'Compruebas, sin exponer al grupo, que la ruta y la escalera sean transitables; informas a la Jefe de Emergencias y evacúas si las condiciones permiten hacerlo con seguridad.', siguiente: 'sismo-escaleras', esCorrecta: true, feedback: 'El PON 01 indica evaluar si las escaleras son transitables y el desplazamiento es seguro. Cuando la salida es viable, la docente guía al grupo y coordina novedades con la Jefe de Emergencias.' },
+      { id: 'b', texto: 'Entras a una escalera con desprendimientos para ganar tiempo y esperas que el grupo pase detrás.', siguiente: 'sismo-fin-riesgo', esCorrecta: false, feedback: 'El plan advierte no permanecer ni transitar por escaleras con daño o desprendimientos. La docente no expone al grupo: reporta la condición y espera una alternativa segura conforme a la coordinación institucional.' },
+      { id: 'c', texto: 'Como el movimiento paró, envías al grupo sin comprobar el corredor ni comunicar la situación.', siguiente: 'sismo-escenario-riesgo', esCorrecta: false, feedback: 'Que el movimiento haya cesado no confirma que una ruta sea segura. Se debe valorar la transitabilidad, conservar el control del grupo y comunicar la situación a la Jefe de Emergencias.' },
     ],
   },
-
-  'sismo-02b': {
-    id: 'sismo-02b', tipo: 'sismo', paso: 2,
-    titulo: 'Peligro — exposición durante el sismo',
-    situacion: 'Al moverse durante el sismo, objetos caen cerca del grupo. Es difícil mantener el equilibrio. Una persona tropieza y cae. El temblor sigue siendo intenso.',
-    pregunta: '¿Qué hace el grupo en este momento?',
+  'sismo-movimiento': {
+    id: 'sismo-movimiento', tipo: 'sismo', paso: 2,
+    titulo: 'El grupo queda expuesto',
+    situacion: 'Al intentar desplazarse, el grupo pierde estabilidad y caen objetos en el corredor. El movimiento aún continúa.',
+    pregunta: '¿Qué haces ahora para reducir el riesgo y recuperar el control?',
     opciones: [
-      {
-        id: 'a',
-        texto: 'Detenerse de inmediato y buscar refugio bajo el mueble más cercano',
-        siguiente: 'sismo-03a',
-        esCorrecta: true,
-        feedback: 'Bien. Reaccionar rápido y buscar cubierta inmediata reduce el impacto de errores anteriores. La protección sigue siendo la prioridad mientras el sismo continúa, independientemente de dónde se encuentre el grupo.',
-      },
-      {
-        id: 'b',
-        texto: 'Seguir intentando llegar a la salida del edificio',
-        siguiente: 'sismo-03b',
-        esCorrecta: false,
-        feedback: 'Continuar expuesto durante el sismo sin protección aumenta significativamente el riesgo de lesiones graves. Cuando el sismo está activo, la prioridad siempre es protegerse, no evacuar.',
-      },
+      { id: 'a', texto: 'Detienes el desplazamiento, reúnes al grupo en una zona de autoprotección y proteges cabeza y cuello; esperas a que sea seguro valorar la ruta.', siguiente: 'sismo-evaluacion-tardia', esCorrecta: true, feedback: 'Ante caída de objetos o una ruta insegura, el PON 01 indica aplicar autoprotección. La prioridad es mantener a los niños supervisados; la evacuación se retoma cuando la ruta sea viable.' },
+      { id: 'b', texto: 'Sigues avanzando por el corredor para salir antes de que el movimiento termine.', siguiente: 'sismo-fin-riesgo', esCorrecta: false, feedback: 'Continuar por una ruta con objetos cayendo mantiene al grupo en peligro. No se fuerza la salida: se aplica autoprotección y se reporta la condición cuando sea posible.' },
     ],
   },
-
-  'sismo-03a': {
-    id: 'sismo-03a', tipo: 'sismo', paso: 3,
-    titulo: 'El sismo terminó — momento de evacuar',
-    situacion: 'El movimiento cesó. No hay fuego visible ni estructuras caídas en la ruta asignada. El brigadista indica iniciar la evacuación ordenada hacia el punto de encuentro.',
-    pregunta: '¿Cómo evacúa el grupo?',
+  'sismo-evaluacion-tardia': {
+    id: 'sismo-evaluacion-tardia', tipo: 'sismo', paso: 3,
+    titulo: 'La ruta vuelve a ser transitable',
+    situacion: 'El movimiento cesó. La docente confirma que la escalera está transitable y sin desprendimientos; la Jefe de Emergencias indica continuar la evacuación. Una niña requiere el apoyo previamente asignado para bajar.',
+    pregunta: '¿Cómo organizas el descenso?',
     opciones: [
-      {
-        id: 'a',
-        texto: 'Usar las escaleras, en fila, siguiendo la ruta señalizada con verde',
-        siguiente: 'sismo-fin-bien',
-        esCorrecta: true,
-        feedback: 'Correcto. Las escaleras son la única vía segura post-sismo. Bajar en orden, por la derecha, siguiendo la señalización, garantiza una evacuación eficiente y sin accidentes.',
-      },
-      {
-        id: 'b',
-        texto: 'Usar el ascensor para bajar más rápido',
-        siguiente: 'sismo-fin-ascensor',
-        esCorrecta: false,
-        feedback: 'Los ascensores nunca deben usarse durante ni después de un sismo. Un corte eléctrico o daño estructural puede dejarlos bloqueados entre pisos, creando una situación de riesgo adicional.',
-      },
+      { id: 'a', texto: 'Organizas una sola fila y un solo sentido, sin correr; coordinas el apoyo previamente asignado y mantienes al grupo supervisado.', siguiente: 'sismo-conteo', esCorrecta: true, feedback: 'El procedimiento vertical indica bajar en una sola dirección, sin correr ni saltarse escalones, y dar apoyo previamente asignado a quienes lo requieren. La docente regula el flujo y no improvisa maniobras que puedan causar caídas.' },
+      { id: 'b', texto: 'Pides a la niña que baje sola mientras tú te adelantas para despejar la salida.', siguiente: 'sismo-reporte', esCorrecta: false, feedback: 'La docente no deja sin apoyo a una niña que lo requiere ni abandona la supervisión del grupo. El apoyo debe estar previsto y coordinarse en el descenso seguro.' },
+      { id: 'c', texto: 'Permites que cada niño baje a su ritmo, adelantándose o regresando por sus pertenencias.', siguiente: 'sismo-fin-riesgo', esCorrecta: false, feedback: 'El flujo desordenado aumenta las caídas y puede bloquear la escalera. Los niños descienden en un solo sentido, sin correr ni regresar por objetos.' },
     ],
   },
-
-  'sismo-03b': {
-    id: 'sismo-03b', tipo: 'sismo', paso: 3,
-    titulo: 'Lesión durante la evacuación',
-    situacion: 'Al moverse durante el temblor, una persona se lesionó la rodilla. El sismo aún no ha cesado completamente. El pasillo tiene escombros menores.',
-    pregunta: '¿Qué hace el facilitador?',
+  'sismo-escaleras': {
+    id: 'sismo-escaleras', tipo: 'sismo', paso: 3,
+    titulo: 'Descenso desde el segundo piso',
+    situacion: 'La ruta y la escalera se confirmaron transitables, y el desplazamiento no expone al grupo a caída de objetos. La Jefe de Emergencias coordina la evacuación. Otras personas también se están movilizando.',
+    pregunta: '¿Cómo guía la docente el descenso del grupo?',
     opciones: [
-      {
-        id: 'a',
-        texto: 'Detener al grupo, asistir al lesionado y esperar que cese el sismo antes de continuar',
-        siguiente: 'sismo-fin-asistido',
-        esCorrecta: true,
-        feedback: 'Correcto. Atender al lesionado y esperar condiciones seguras es el protocolo adecuado. No se debe abandonar a ningún integrante del grupo, y continuar con un sismo activo solo aumenta el riesgo.',
-      },
-      {
-        id: 'b',
-        texto: 'Continuar la evacuación sin atender la lesión para salir más rápido',
-        siguiente: 'sismo-fin-mal',
-        esCorrecta: false,
-        feedback: 'Abandonar a una persona lesionada va en contra de cualquier protocolo de emergencias. Además, forzar el movimiento de alguien herido sin valoración puede agravar la lesión.',
-      },
+      { id: 'a', texto: 'Regulas el acceso y el flujo para que el grupo baje en un solo sentido, en orden y sin correr; mantienes la supervisión y el apoyo asignado.', siguiente: 'sismo-conteo', esCorrecta: true, feedback: 'La asignación por piso indica que la docente responsable guía la salida del grupo y que la docente designada en la escalera regula el descenso para evitar cruces, caídas y contraflujos.' },
+      { id: 'b', texto: 'Dejas que el grupo corra para adelantarse a las demás personas.', siguiente: 'sismo-fin-riesgo', esCorrecta: false, feedback: 'Correr y cruzar flujos puede causar caídas en la escalera. El PON 01 asigna a una docente el control del descenso y pide desplazamiento ordenado, sin correr.' },
     ],
   },
-
-  'sismo-fin-bien': {
-    id: 'sismo-fin-bien', tipo: 'sismo', paso: 4, fin: true, resultado: 'excelente',
-    titulo: '¡Evacuación exitosa!',
-    situacion: 'El grupo llegó ordenadamente al Punto de Encuentro A. El brigadista tomó lista y todos están presentes y en buen estado. El protocolo se cumplió correctamente de principio a fin.',
+  'sismo-escenario-riesgo': {
+    id: 'sismo-escenario-riesgo', tipo: 'sismo', paso: 3,
+    titulo: 'La ruta presenta daño',
+    situacion: 'Al aproximarse al corredor, observas desprendimientos en la escalera. El grupo está completo y la Jefe de Emergencias aún no ha confirmado otra ruta.',
+    pregunta: '¿Cómo procedes?',
+    opciones: [
+      { id: 'a', texto: 'Mantienes al grupo en un lugar protegido fuera de la zona dañada, reportas el riesgo a la Jefe de Emergencias y esperas una indicación segura.', siguiente: 'sismo-reporte', esCorrecta: true, feedback: 'No se usa una escalera con daño o desprendimientos. Se mantiene al grupo supervisado y se informa la novedad para coordinar la salida segura.' },
+      { id: 'b', texto: 'Cruzas por la escalera dañada porque no conoces otra salida.', siguiente: 'sismo-fin-riesgo', esCorrecta: false, feedback: 'La falta de una ruta confirmada no vuelve segura una escalera dañada. No se improvisa el paso por un área con desprendimientos; se comunica la condición y se espera coordinación.' },
+    ],
+  },
+  'sismo-conteo': {
+    id: 'sismo-conteo', tipo: 'sismo', paso: 4,
+    titulo: 'Conteo y reporte',
+    situacion: 'El grupo llega al área de encuentro designada por la institución. La docente tiene el listado nominal; la Jefe de Emergencias está recibiendo novedades.',
+    pregunta: '¿Qué haces al llegar?',
+    opciones: [
+      { id: 'a', texto: 'Realizas el conteo nominal, confirmas el estado del grupo y reportas a la Jefe de Emergencias que todas las personas están presentes.', siguiente: 'sismo-fin-excelente', esCorrecta: true, feedback: 'El PON 01 pide conteo nominal y reporte de faltantes. La Jefe de Emergencias consolida la información y coordina los pasos posteriores.' },
+      { id: 'b', texto: 'Informas que falta una niña, indicas dónde fue vista por última vez y permaneces con el resto del grupo mientras la Jefe coordina ayuda.', siguiente: 'sismo-fin-aceptable', esCorrecta: false, feedback: 'Reportar de inmediato quién falta y dónde fue vista por última vez permite que la Jefe de Emergencias coordine a los organismos de socorro. La docente no regresa a buscarla por cuenta propia.' },
+      { id: 'c', texto: 'Regresas al edificio para buscar a una persona que no aparece en el conteo.', siguiente: 'sismo-fin-riesgo', esCorrecta: false, feedback: 'El PON 01 prohíbe el reingreso inseguro. Reporta la persona faltante y su última ubicación; la búsqueda se coordina con los organismos de rescate.' },
+    ],
+  },
+  'sismo-reporte': {
+    id: 'sismo-reporte', tipo: 'sismo', paso: 4,
+    titulo: 'La Jefe de Emergencias recibe la novedad',
+    situacion: 'La ruta se habilita tras la valoración coordinada. El grupo puede evacuar acompañado; en el punto designado se hará el conteo nominal.',
+    pregunta: '¿Cómo completas la respuesta?',
+    opciones: [
+      { id: 'a', texto: 'Sigues la indicación segura, guías al grupo sin correr y, al llegar, haces el conteo nominal y reportas cualquier novedad.', siguiente: 'sismo-fin-aceptable', esCorrecta: true, feedback: 'Comunicar el riesgo y esperar una ruta segura permitió continuar sin exponer al grupo. El conteo nominal y el reporte cierran el ciclo de evacuación.' },
+      { id: 'b', texto: 'Vuelves por la zona dañada para recuperar objetos antes de salir.', siguiente: 'sismo-fin-riesgo', esCorrecta: false, feedback: 'Los bienes materiales no justifican regresar a una zona con daño. La vida y la supervisión del grupo tienen prioridad.' },
+    ],
+  },
+  'sismo-fin-excelente': {
+    id: 'sismo-fin-excelente', tipo: 'sismo', paso: 5, fin: true, resultado: 'excelente',
+    titulo: 'Respuesta coordinada',
+    situacion: 'La docente mantuvo al grupo supervisado, evaluó la ruta, siguió la coordinación de la Jefe de Emergencias y completó el conteo nominal.',
     pregunta: null, opciones: [],
-    mensaje: 'El grupo tomó las decisiones correctas: protegerse durante el sismo, mantener la posición hasta que cesara, y evacuar por las escaleras siguiendo la ruta señalizada.',
+    mensaje: 'El PON 01 no ordena evacuar sin valorar las condiciones: primero protege al grupo durante el movimiento; después, si la ruta y las escaleras son transitables, guía el descenso seguro y reporta el conteo. Referencia: PON 01 · Sismo / Terremoto.',
   },
-  'sismo-fin-ascensor': {
-    id: 'sismo-fin-ascensor', tipo: 'sismo', paso: 4, fin: true, resultado: 'critico',
-    titulo: 'Atrapados en el ascensor',
-    situacion: 'El post-sismo cortó el suministro eléctrico. El ascensor se bloqueó entre pisos. El grupo quedó atrapado 2 horas hasta ser rescatado. Todos sobrevivieron, pero fue una situación completamente evitable.',
+  'sismo-fin-aceptable': {
+    id: 'sismo-fin-aceptable', tipo: 'sismo', paso: 5, fin: true, resultado: 'aceptable',
+    titulo: 'La novedad fue reportada',
+    situacion: 'El grupo quedó a salvo y la Jefe de Emergencias recibió información para coordinar la atención de la persona faltante o completar la evacuación.',
     pregunta: null, opciones: [],
-    mensaje: 'Los ascensores nunca deben usarse durante ni después de un sismo. Siempre usar las escaleras para la evacuación.',
+    mensaje: 'Informar con precisión quién falta y dónde se le vio por última vez es esencial. La búsqueda se coordina con los organismos de rescate; el personal educativo no reingresa por cuenta propia. Referencia: PON 01 · Sismo / Terremoto.',
   },
-  'sismo-fin-asistido': {
-    id: 'sismo-fin-asistido', tipo: 'sismo', paso: 4, fin: true, resultado: 'aceptable',
-    titulo: 'Evacuación con asistencia médica',
-    situacion: 'El grupo llegó al punto de encuentro. La persona lesionada recibió atención de primeros auxilios. La evacuación fue más lenta de lo ideal, pero todos llegaron a salvo.',
+  'sismo-fin-riesgo': {
+    id: 'sismo-fin-riesgo', tipo: 'sismo', paso: 5, fin: true, resultado: 'critico',
+    titulo: 'Decisión de alto riesgo',
+    situacion: 'La decisión expuso al grupo a una escalera dañada, a un desplazamiento durante el movimiento o a la pérdida de supervisión.',
     pregunta: null, opciones: [],
-    mensaje: 'El resultado fue seguro, pero algunas decisiones iniciales aumentaron el riesgo. Se recomienda reforzar la importancia de protegerse ANTES de moverse durante el sismo.',
-  },
-  'sismo-fin-mal': {
-    id: 'sismo-fin-mal', tipo: 'sismo', paso: 4, fin: true, resultado: 'critico',
-    titulo: 'Resultado crítico',
-    situacion: 'Varias personas resultaron con lesiones al moverse durante el sismo y no atender al herido. Los organismos de socorro debieron intervenir.',
-    pregunta: null, opciones: [],
-    mensaje: 'En una emergencia real, estas decisiones habrían tenido consecuencias graves. La regla es: protegerse PRIMERO, moverse DESPUÉS de que cese el sismo.',
+    mensaje: 'Ante movimiento activo o una ruta con daño, la prioridad es autoprotección y cuidado continuo del grupo. No se corre ni se reingresa; se comunica la novedad y se evacúa cuando la ruta sea viable. Referencia: PON 01 · Sismo / Terremoto.',
   },
 
-  // ════════════════ INCENDIO ════════════════
+  // PON 02 · Incendio / humo / conato
   'incendio-01': {
     id: 'incendio-01', tipo: 'incendio', paso: 1,
-    titulo: '¡Humo detectado!',
-    situacion: 'Estás facilitando la actividad cuando percibes olor a quemado. Al asomarte al pasillo, ves humo saliendo de la sala de servidores. La alarma automática aún NO se ha activado.',
-    pregunta: '¿Cuál es la primera acción del facilitador?',
+    titulo: 'Humo durante la jornada',
+    situacion: 'Eres la docente responsable de un grupo en el segundo piso cuando percibes humo cerca del corredor. La señal de alarma institucional no se detalla aquí: en la simulación, debes activar el mecanismo definido por la fundación y comunicarte con la Jefe de Emergencias.',
+    pregunta: '¿Qué haces al detectar humo?',
     opciones: [
-      {
-        id: 'a',
-        texto: 'Activar manualmente el pulsador de alarma más cercano y alertar al grupo de inmediato',
-        siguiente: 'incendio-02a',
-        esCorrecta: true,
-        feedback: 'Correcto. Activar la alarma es siempre el primer paso ante un incendio. Alerta a todo el edificio y pone en marcha el protocolo de evacuación. Cada segundo perdido permite que el fuego se propague.',
-      },
-      {
-        id: 'b',
-        texto: 'Intentar apagar el fuego con el extintor antes de alarmar al grupo',
-        siguiente: 'incendio-02b',
-        esCorrecta: false,
-        feedback: 'Solo se debe intentar apagar un fuego incipiente (pequeño, recién iniciado) con extintor y si se tiene el entrenamiento. Si el fuego es de tamaño considerable, la prioridad es siempre alarmar y evacuar.',
-      },
-      {
-        id: 'c',
-        texto: 'Esperar a que la alarma automática se active sola para confirmar la emergencia',
-        siguiente: 'incendio-02c',
-        esCorrecta: false,
-        feedback: 'Esperar confirmación automática en un incendio puede costar vidas. Los sistemas automáticos pueden fallar o demorar. Ante señales evidentes de humo o fuego, se debe actuar de inmediato.',
-      },
+      { id: 'a', texto: 'Das la voz de “Incendio”, activas la alarma según el procedimiento institucional y avisas a la Jefe de Emergencias. Sin retrasar la salida, solicitas al personal designado llamar a Bomberos (119/123) mientras guías al grupo por una ruta libre de humo.', siguiente: 'incendio-ruta', esCorrecta: true, feedback: 'El PON 02 indica dar la voz de “Incendio”, activar la alarma, avisar a la Jefe de Emergencias y llamar a Bomberos (119/123). La salida de los niños no se demora: si otro adulto puede asumir la llamada sin dejar grupos desatendidos, se coordinan ambas acciones.' },
+      { id: 'b', texto: 'Te acercas al origen del humo para confirmar el tamaño antes de alertar o mover al grupo.', siguiente: 'incendio-retraso', esCorrecta: false, feedback: 'Investigar el foco retrasa la alerta y expone a la docente y a los niños. Se comunica la emergencia y se prioriza evacuar por una ruta libre de humo.' },
+      { id: 'c', texto: 'Buscas un extintor y comienzas a usarlo antes de dar la alarma o sacar a los niños.', siguiente: 'incendio-retraso', esCorrecta: false, feedback: 'Esta actividad no entrena combate de incendios. El PON 02 establece que la evacuación infantil no se retrasa para intentar controlar el fuego; primero se alerta y se evacúa.' },
     ],
   },
-
-  'incendio-02a': {
-    id: 'incendio-02a', tipo: 'incendio', paso: 2,
-    titulo: 'Alarma activada — grupo reunido',
-    situacion: 'La alarma está sonando. El grupo está atento. Dos trabajadores que estaban en el baño aún no se han reunido con el grupo.',
-    pregunta: '¿Cómo procede el facilitador?',
+  'incendio-ruta': {
+    id: 'incendio-ruta', tipo: 'incendio', paso: 2,
+    titulo: 'Salida del segundo piso',
+    situacion: 'La alerta fue activada y la Jefe de Emergencias recibió el aviso. La escalera inicialmente prevista presenta humo; otra ruta solo puede usarse si se confirma libre de humo y transitable.',
+    pregunta: '¿Cómo decides la salida del grupo?',
     opciones: [
-      {
-        id: 'a',
-        texto: 'Enviar a alguien a avisar a los que faltan, cerrar puertas del salón y liderar la evacuación completa',
-        siguiente: 'incendio-03a',
-        esCorrecta: true,
-        feedback: 'Correcto. Verificar que todo el grupo esté presente y cerrar puertas al salir son acciones clave. Las puertas cerradas retardan la propagación del fuego y el humo, ganando tiempo valioso para la evacuación.',
-      },
-      {
-        id: 'b',
-        texto: 'Salir de inmediato con quien está presente sin esperar a los trabajadores faltantes',
-        siguiente: 'incendio-03b',
-        esCorrecta: false,
-        feedback: 'Dejar personas atrás durante una evacuación puede resultar en víctimas. El facilitador es responsable de verificar que todo el grupo esté reunido antes de iniciar la salida.',
-      },
+      { id: 'a', texto: 'No ingresas a la escalera con humo. Informas el bloqueo a la Jefe de Emergencias y evacúas por una ruta alternativa confirmada como libre de humo.', siguiente: 'incendio-descenso', esCorrecta: true, feedback: 'El PON 02 prioriza una ruta libre de humo. La docente informa el bloqueo y usa solo una alternativa confirmada como transitable conforme a la organización institucional.' },
+      { id: 'b', texto: 'Cruzas rápidamente la escalera con humo para seguir la ruta que el grupo conoce.', siguiente: 'incendio-fin-critico', esCorrecta: false, feedback: 'No se atraviesa una zona con humo ni se elige la ruta por familiaridad. Se reporta el bloqueo y se utiliza una salida libre de humo confirmada.' },
+      { id: 'c', texto: 'Detienes al grupo para recoger objetos y esperas que el humo desaparezca.', siguiente: 'incendio-fin-critico', esCorrecta: false, feedback: 'No se retrasa la evacuación por objetos ni se espera dentro de una zona amenazada. La salida prioritaria se coordina por una ruta libre de humo.' },
     ],
   },
-
-  'incendio-02b': {
-    id: 'incendio-02b', tipo: 'incendio', paso: 2,
-    titulo: 'El fuego creció',
-    situacion: 'Al intentar usar el extintor, el fuego ya es demasiado grande. El extintor se agotó y el fuego sigue creciendo. El humo se espesa rápidamente.',
-    pregunta: '¿Qué hace el facilitador ahora?',
+  'incendio-retraso': {
+    id: 'incendio-retraso', tipo: 'incendio', paso: 2,
+    titulo: 'El humo se aproxima',
+    situacion: 'El tiempo perdido permite que el humo avance hacia el corredor. El grupo está contigo; la Jefe de Emergencias solicita evacuar sin demora por una ruta segura.',
+    pregunta: '¿Qué corriges primero?',
     opciones: [
-      {
-        id: 'a',
-        texto: 'Abandonar el extintor, activar la alarma de inmediato y evacuar al grupo por la ruta alternativa',
-        siguiente: 'incendio-03c',
-        esCorrecta: true,
-        feedback: 'Correcto. Cuando el fuego supera la capacidad del extintor, la única decisión acertada es evacuar de inmediato. Reconocer el límite de lo que se puede controlar es parte del protocolo de seguridad.',
-      },
-      {
-        id: 'b',
-        texto: 'Buscar otro extintor para seguir intentando controlar el fuego',
-        siguiente: 'incendio-fin-mal',
-        esCorrecta: false,
-        feedback: 'Un fuego grande con humo denso puede incapacitar a una persona en segundos. Nunca se debe anteponer el intento de extinción a la evacuación del grupo. Las vidas son la prioridad absoluta.',
-      },
+      { id: 'a', texto: 'Das la voz de alarma, notificas a la Jefe de Emergencias y conduces al grupo por la ruta confirmada libre de humo.', siguiente: 'incendio-descenso', esCorrecta: true, feedback: 'Aunque hubo una demora, la respuesta adecuada es alertar, comunicar y evacuar sin más retraso. No se intenta extinguir el incendio en esta actividad.' },
+      { id: 'b', texto: 'Buscas otro extintor y dejas al grupo esperando mientras evalúas el conato.', siguiente: 'incendio-fin-critico', esCorrecta: false, feedback: 'La presencia de humo y niños bajo tu cuidado exige evacuar. El PON 02 no permite que un intento de extinción retrase la salida prioritaria.' },
     ],
   },
-
-  'incendio-02c': {
-    id: 'incendio-02c', tipo: 'incendio', paso: 2,
-    titulo: 'El fuego se propagó',
-    situacion: 'Mientras esperaban, el fuego se extendió al pasillo. La alarma automática finalmente se activó. La ruta principal de evacuación está parcialmente bloqueada por humo.',
-    pregunta: '¿Cómo reacciona el grupo?',
+  'incendio-descenso': {
+    id: 'incendio-descenso', tipo: 'incendio', paso: 3,
+    titulo: 'Descenso guiado',
+    situacion: 'El grupo avanza por una ruta sin humo. Una niña requiere apoyo de movilidad que ya está asignado. En la escalera hay flujo de otras personas.',
+    pregunta: '¿Cómo mantienes una evacuación ordenada?',
     opciones: [
-      {
-        id: 'a',
-        texto: 'Usar la ruta de evacuación secundaria desplazándose cerca del piso para evitar el humo',
-        siguiente: 'incendio-03c',
-        esCorrecta: true,
-        feedback: 'Correcto. Ante humo denso, la ruta alternativa es la decisión adecuada. El humo asciende, por lo que el aire cerca del piso es más limpio y permite respirar mejor durante la evacuación.',
-      },
-      {
-        id: 'b',
-        texto: 'Intentar atravesar el humo por la ruta principal que ya conocen',
-        siguiente: 'incendio-fin-mal',
-        esCorrecta: false,
-        feedback: 'El humo es la principal causa de muerte en incendios. Atravesar zonas con humo denso sin equipo puede causar pérdida del conocimiento en 30-60 segundos. Siempre usar la ruta alternativa cuando la principal esté comprometida.',
-      },
+      { id: 'a', texto: 'Guías al grupo en una sola dirección, sin correr ni detenerse por pertenencias; coordinas el apoyo asignado y evitas que los grupos se crucen.', siguiente: 'incendio-conteo', esCorrecta: true, feedback: 'La docente mantiene al grupo bajo cuidado y regula la salida. El plan pide descenso en una sola dirección, sin correr ni saltar escalones, con apoyo previamente asignado y control del flujo en la escalera.' },
+      { id: 'b', texto: 'Dejas que la niña baje sola y te adelantas para abrir paso al resto.', siguiente: 'incendio-conteo-incompleto', esCorrecta: false, feedback: 'No se abandona a una niña que requiere apoyo. El apoyo se coordina durante el descenso y la docente conserva supervisión del grupo.' },
+      { id: 'c', texto: 'Permites correr para que todos salgan antes de que llegue más humo.', siguiente: 'incendio-conteo-incompleto', esCorrecta: false, feedback: 'Correr aumenta el riesgo de caídas y de contraflujo. La salida debe ser continua, organizada y sin perder el control de los niños.' },
     ],
   },
-
-  'incendio-03a': {
-    id: 'incendio-03a', tipo: 'incendio', paso: 3,
-    titulo: 'Evacuación organizada en marcha',
-    situacion: 'Todo el grupo está reunido. Las puertas del salón están cerradas. El facilitador lidera la evacuación por la ruta norte. Se llega al punto de decisión: las escaleras.',
-    pregunta: '¿Cómo baja el grupo?',
+  'incendio-conteo': {
+    id: 'incendio-conteo', tipo: 'incendio', paso: 4,
+    titulo: 'Conteo en el área de encuentro',
+    situacion: 'El grupo alcanzó el área de encuentro definida por la institución. La Jefe de Emergencias está consolidando los reportes y hay organismos de emergencia en camino.',
+    pregunta: '¿Cómo cierras la evacuación de tu grupo?',
     opciones: [
-      {
-        id: 'a',
-        texto: 'Bajar por las escaleras en fila, sin correr, con la mano en la pared para sentir calor',
-        siguiente: 'incendio-fin-bien',
-        esCorrecta: true,
-        feedback: 'Correcto. Las escaleras son la vía correcta durante un incendio. Bajar ordenadamente con la mano en la pared permite detectar calor y cambiar de ruta si es necesario. No correr evita caídas y permite mayor control.',
-      },
-      {
-        id: 'b',
-        texto: 'Usar el ascensor para bajar más rápido y llegar antes al punto de encuentro',
-        siguiente: 'incendio-fin-ascensor',
-        esCorrecta: false,
-        feedback: 'Los ascensores jamás deben usarse durante un incendio. El calor puede deformar los rieles, el sistema eléctrico falla y el humo se acumula en la cabina. Es una de las reglas más importantes en evacuación por incendio.',
-      },
+      { id: 'a', texto: 'Haces el conteo nominal, confirmas que el grupo está completo y reportas el resultado a la Jefe de Emergencias.', siguiente: 'incendio-fin-excelente', esCorrecta: true, feedback: 'El PON 02 pide conteo nominal en el punto de encuentro. La Jefe de Emergencias consolida los reportes y coordina la atención externa.' },
+      { id: 'b', texto: 'Reportas que falta un niño, indicas dónde fue visto por última vez y permaneces con el resto del grupo.', siguiente: 'incendio-fin-aceptable', esCorrecta: false, feedback: 'Informar quién falta y su última ubicación permite a la Jefe de Emergencias comunicarlo a Bomberos o al organismo de rescate. El personal educativo no regresa al edificio.' },
+      { id: 'c', texto: 'Regresas al edificio para buscar a quien no aparece en el conteo.', siguiente: 'incendio-fin-critico', esCorrecta: false, feedback: 'El PON 02 prohíbe reingresar hasta contar con autorización competente. La docente reporta al faltante y su última ubicación; la búsqueda corresponde a los organismos coordinados.' },
     ],
   },
-
-  'incendio-03b': {
-    id: 'incendio-03b', tipo: 'incendio', paso: 3,
-    titulo: 'Grupo incompleto en el punto de encuentro',
-    situacion: 'El facilitador llegó con parte del grupo. Los trabajadores faltantes lograron salir solos pero con pánico. En el punto de encuentro hay confusión.',
-    pregunta: '¿Qué hace el facilitador al llegar?',
+  'incendio-conteo-incompleto': {
+    id: 'incendio-conteo-incompleto', tipo: 'incendio', paso: 4,
+    titulo: 'El grupo llega con una novedad',
+    situacion: 'El grupo llegó al área de encuentro, pero el descenso desordenado hizo difícil confirmar a todos de inmediato. La Jefe de Emergencias solicita un reporte claro.',
+    pregunta: '¿Qué haces ahora?',
     opciones: [
-      {
-        id: 'a',
-        texto: 'Tomar lista, reportar al brigadista e identificar personas faltantes de forma organizada',
-        siguiente: 'incendio-fin-asistido',
-        esCorrecta: true,
-        feedback: 'Correcto. Tomar lista y reportar al brigadista es el procedimiento establecido en el punto de encuentro. Permite identificar quién falta y coordinar el rescate con los bomberos si es necesario.',
-      },
-      {
-        id: 'b',
-        texto: 'Regresar al edificio en llamas a buscar a los trabajadores que faltaban',
-        siguiente: 'incendio-fin-mal',
-        esCorrecta: false,
-        feedback: 'Regresar a un edificio en llamas sin equipo ni entrenamiento puede costar la vida. La búsqueda de personas atrapadas es responsabilidad exclusiva de los bomberos. El facilitador debe permanecer en el punto de encuentro.',
-      },
+      { id: 'a', texto: 'Mantienes al grupo reunido, haces el conteo nominal y reportas enseguida cualquier faltante y su última ubicación conocida.', siguiente: 'incendio-fin-aceptable', esCorrecta: true, feedback: 'La verificación nominal y el reporte inmediato permiten coordinar la respuesta sin exponer al grupo ni reingresar. La docente conserva la supervisión de quienes están presentes.' },
+      { id: 'b', texto: 'Pides a otra persona que se quede con el grupo y vuelves a buscar a quien falta.', siguiente: 'incendio-fin-critico', esCorrecta: false, feedback: 'El personal educativo no reingresa a una edificación afectada. Informa el faltante y su última ubicación; la Jefe de Emergencias coordina con los organismos de socorro.' },
     ],
   },
-
-  'incendio-03c': {
-    id: 'incendio-03c', tipo: 'incendio', paso: 3,
-    titulo: 'Ruta alternativa en uso',
-    situacion: 'El grupo se desplaza por el pasillo sur. Se llega a la escalera de emergencia exterior. Algunos trabajadores quieren volver por sus pertenencias.',
-    pregunta: '¿Cómo procede el grupo?',
-    opciones: [
-      {
-        id: 'a',
-        texto: 'Bajar ordenadamente por la escalera exterior hacia la cancha (punto B). Las pertenencias no importan.',
-        siguiente: 'incendio-fin-asistido',
-        esCorrecta: true,
-        feedback: 'Correcto. Ninguna pertenencia tiene valor frente a una vida. Continuar la evacuación sin detenerse por objetos es la decisión correcta siempre. Los objetos pueden reemplazarse, una vida no.',
-      },
-      {
-        id: 'b',
-        texto: 'Dejar que quienes quieran regresen al piso por sus pertenencias',
-        siguiente: 'incendio-fin-mal',
-        esCorrecta: false,
-        feedback: 'Permitir que personas regresen durante una evacuación es una de las decisiones más peligrosas. El fuego puede expandirse rápidamente. El facilitador tiene la autoridad y responsabilidad de mantener al grupo unido y en movimiento.',
-      },
-    ],
-  },
-
-  'incendio-fin-bien': {
-    id: 'incendio-fin-bien', tipo: 'incendio', paso: 4, fin: true, resultado: 'excelente',
-    titulo: '¡Evacuación perfecta!',
-    situacion: 'Todo el grupo llegó al punto de encuentro B en 4 minutos. El brigadista verificó la lista y todos están presentes. Los bomberos tomaron control del incendio.',
+  'incendio-fin-excelente': {
+    id: 'incendio-fin-excelente', tipo: 'incendio', paso: 5, fin: true, resultado: 'excelente',
+    titulo: 'Evacuación y reporte coordinados',
+    situacion: 'La docente alertó, coordinó con la Jefe de Emergencias, guio al grupo por una ruta libre de humo y completó el conteo en el área de encuentro.',
     pregunta: null, opciones: [],
-    mensaje: 'Excelente: alarma inmediata, grupo completo, puertas cerradas para contener el fuego, escaleras usadas correctamente. Este es exactamente el comportamiento esperado en una emergencia real.',
+    mensaje: 'El PON 02 prioriza alertar y evacuar a niños y ocupantes por una ruta libre de humo, sin demorar la salida para combatir el fuego. Después se realiza conteo nominal y se reportan novedades. Referencia: PON 02 · Incendio / Humo / Conato.',
   },
-  'incendio-fin-ascensor': {
-    id: 'incendio-fin-ascensor', tipo: 'incendio', paso: 4, fin: true, resultado: 'critico',
-    titulo: 'Atrapados en el ascensor',
-    situacion: 'El incendio cortó el suministro eléctrico. El ascensor se detuvo entre pisos. El humo comenzó a filtrarse dentro. Los bomberos rescataron al grupo tras 45 minutos.',
+  'incendio-fin-aceptable': {
+    id: 'incendio-fin-aceptable', tipo: 'incendio', paso: 5, fin: true, resultado: 'aceptable',
+    titulo: 'La novedad fue comunicada',
+    situacion: 'El grupo permaneció reunido y la Jefe de Emergencias recibió el reporte para coordinar con Bomberos u organismos de rescate.',
     pregunta: null, opciones: [],
-    mensaje: 'Los ascensores NUNCA deben usarse durante un incendio. El calor puede deformar los rieles, el sistema eléctrico falla y el humo se acumula en la cabina.',
+    mensaje: 'El reporte de la persona faltante y de su última ubicación conocida permite orientar a los organismos de socorro. No se reingresa hasta recibir autorización competente. Referencia: PON 02 · Incendio / Humo / Conato.',
   },
-  'incendio-fin-asistido': {
-    id: 'incendio-fin-asistido', tipo: 'incendio', paso: 4, fin: true, resultado: 'aceptable',
-    titulo: 'Evacuación lograda con complicaciones',
-    situacion: 'El grupo llegó al punto de encuentro. La evacuación fue exitosa aunque con complicaciones en el proceso. El brigadista verificó la lista con apoyo del facilitador.',
+  'incendio-fin-critico': {
+    id: 'incendio-fin-critico', tipo: 'incendio', paso: 5, fin: true, resultado: 'critico',
+    titulo: 'Decisión de alto riesgo',
+    situacion: 'La decisión pudo retrasar la evacuación, llevar al grupo hacia humo o interrumpir la supervisión infantil.',
     pregunta: null, opciones: [],
-    mensaje: 'El resultado fue seguro, pero las decisiones iniciales generaron complicaciones. Se recomienda repasar el protocolo completo, especialmente la verificación del grupo antes de salir.',
-  },
-  'incendio-fin-mal': {
-    id: 'incendio-fin-mal', tipo: 'incendio', paso: 4, fin: true, resultado: 'critico',
-    titulo: 'Situación de alto riesgo',
-    situacion: 'Las decisiones tomadas pusieron al grupo en situación de riesgo grave. Los organismos de socorro tuvieron que intervenir para completar la evacuación.',
-    pregunta: null, opciones: [],
-    mensaje: 'En una emergencia real, estas decisiones habrían tenido consecuencias graves. Es fundamental: activar alarma PRIMERO, no volver al edificio, no usar ascensores.',
+    mensaje: 'Ante humo o fuego, activa la alarma institucional y avisa a la Jefe de Emergencias. Evacúa por una ruta libre de humo, mantén a los niños bajo supervisión y no reingreses sin autorización. Esta simulación no es entrenamiento de combate de incendios. Referencia: PON 02 · Incendio / Humo / Conato.',
   },
 }

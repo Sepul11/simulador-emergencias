@@ -13,6 +13,9 @@ import GuiaPage from './pages/GuiaPage'
 import EstadisticasPage from './pages/EstadisticasPage'
 import EditorPage from './pages/EditorPage'
 import EditorEscenarioPage from './pages/EditorEscenarioPage'
+import AccessPendingPage from './pages/AccessPendingPage'
+import ResetPasswordPage from './pages/ResetPasswordPage'
+import AdminUsersPage from './pages/AdminUsersPage'
 
 function App() {
   return (
@@ -23,6 +26,8 @@ function App() {
             {/* Rutas públicas */}
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/access-pending" element={<AccessPendingPage />} />
+            <Route path="/restablecer-contrasena" element={<ResetPasswordPage />} />
 
             {/* Rutas protegidas */}
             <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
@@ -34,6 +39,7 @@ function App() {
             <Route path="/estadisticas" element={<ProtectedRoute><EstadisticasPage /></ProtectedRoute>} />
             <Route path="/editor" element={<ProtectedRoute><EditorPage /></ProtectedRoute>} />
             <Route path="/editor/:id" element={<ProtectedRoute><EditorEscenarioPage /></ProtectedRoute>} />
+            <Route path="/admin/usuarios" element={<ProtectedRoute role="administrator"><AdminUsersPage /></ProtectedRoute>} />
 
             {/* Redirección por defecto */}
             <Route path="*" element={<Navigate to="/login" replace />} />
